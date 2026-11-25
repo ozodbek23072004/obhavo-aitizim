@@ -1,0 +1,25 @@
+[Unit]
+Description=Obhavo Aitizim API proxy (OpenWeatherMap)
+Documentation=https://obhavo.aitizim.uz
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bekjuraqulov117
+Group=www-data
+WorkingDirectory=/var/www/obhavo.aitizim.uz/server
+EnvironmentFile=/var/www/obhavo.aitizim.uz/server/.env
+ExecStart=/usr/bin/node /var/www/obhavo.aitizim.uz/server/index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/obhavo.aitizim.uz/server
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

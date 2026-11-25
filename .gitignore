@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.development
+.env.*.local
+server/.env
+*.local
+.DS_Store
+.vite
+.idea
+npm-debug.log*
